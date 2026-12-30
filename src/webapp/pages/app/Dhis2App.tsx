@@ -53,11 +53,8 @@ type Data = {
 async function getData(): Promise<CompositionRootResult> {
     const baseUrl = await getBaseUrl();
 
-    const auth = env["VITE_DHIS2_AUTH"];
-    const [username = "", password = ""] = auth.split(":");
-    const api = auth
-        ? new D2Api({ baseUrl: baseUrl, auth: { username, password } })
-        : new D2Api({ baseUrl: baseUrl });
+    // In dev the Vite proxy adds the auth header; the browser never needs the password.
+    const api = new D2Api({ baseUrl: baseUrl });
 
     try {
         const configRepository = new ConfigD2Repository(api);
